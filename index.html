@@ -75,6 +75,28 @@ dialog:not([open]){display:none}dialog{border:0;border-radius:24px;padding:32px 
 dialog h2{font-size:clamp(38px,12vw,54px);overflow-wrap:anywhere}dialog p{margin:10px auto 20px;font-size:18px}dialog .row{justify-content:center}dialog svg{width:190px;height:auto}
 .conf{position:absolute;top:-16px;width:10px;height:16px;animation:fall 2.4s linear both}@keyframes fall{to{transform:translateY(560px) rotate(700deg)}}
 .paper{display:none}
+.go{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:800;text-underline-offset:4px}
+#puestos{background:var(--navy);color:#fff}#puestos .in{display:grid;gap:20px}
+#puestos .cap{display:grid;gap:10px}
+#z-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#z-modes button,#z-out button{background:#ffffff14;border-color:#ffffff59;color:#fff}#z-modes button{padding:6px 8px;line-height:1.15}#z-modes [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#10241a}
+.piz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(20px,4vw,44px);align-items:start}
+#z-cue{grid-column:1/-1;display:grid;gap:4px;min-height:58px;align-content:end}#z-cue h3{font-size:clamp(23px,4vw,30px)}#z-cue p{color:var(--sun);font-weight:800}
+#z-svg{display:block;width:100%;height:auto;border-radius:14px;background:var(--field);touch-action:manipulation}
+#z-svg .ln{fill:none;stroke:#fff;stroke-width:.5;opacity:.6}
+#z-svg text{font:400 5.2px var(--d);text-anchor:middle;pointer-events:none}
+#z-svg .j,#z-ball{transition:transform .6s ease-in-out}#z-svg .j{cursor:pointer}#z-svg .j:focus{outline:none}
+.j .c{fill:var(--navy);stroke:#fff;stroke-width:.7}.j text{fill:#fff}.j.me .c{fill:var(--sun)}.j.me text{fill:#10241a}
+.j .hit{fill:transparent}.j:focus-visible .c{stroke-width:1.8}.j.dim{opacity:.55}
+.j.can .hit{stroke:var(--sun);stroke-width:.9;stroke-dasharray:2 1.4}.j.yes .c{fill:#fff}.j.yes text{fill:#10241a}
+#z-svg .riv{fill:#d5342b;stroke:#fff;stroke-width:.7}
+#z-svg .pas{stroke:#fff;stroke-width:1;fill:none;opacity:.75}#z-svg .pas.hot{stroke:var(--sun);stroke-width:1.9;opacity:1}
+#z-out{display:grid;gap:12px;align-content:start}#z-out h4{font:400 20px/1.15 var(--d);margin:0 0 4px}
+#z-out .b{background:#ffffff14;border-radius:16px;padding:14px 16px}
+#z-out .op{display:block;width:100%;text-align:left;border-radius:16px;padding:12px 16px;font:500 16px/1.4 Nunito,system-ui,sans-serif}#z-out .op[aria-pressed=true]{border-color:var(--sun)}
+#z-out .op strong{display:block;font:400 19px/1.2 var(--d);margin-bottom:3px}#z-out .op span{display:block}#z-out .op span+span{margin-top:4px}
+#z-out .sun{background:var(--sun);border-color:var(--sun);color:#10241a}
+.todos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,4vw,44px);margin:0;padding:18px 0 0;border-top:2px solid #ffffff40;list-style:none}.todos h3{margin-bottom:4px}
+@media(max-width:700px){.piz,.todos{grid-template-columns:minmax(0,1fr)}#z-modes{grid-template-columns:repeat(2,minmax(0,1fr))}#z-cue{min-height:84px}}
 @page{size:A4;margin:12mm}
 @media print{
 :root,:root:not([data-theme=light]),:root[data-theme=dark]{--bg:#fffdf4;--ink:#10241a;--soft:#4a5d51;--line:#d9dccb;--field:#1d7a40;--stripe:#218747;--game:#fff0c2;--btn:#fff;}
@@ -108,6 +130,7 @@ article{break-inside:avoid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
 <p><b>Esto no es un examen y nadie te está controlando.</b> Tampoco se trata de terminar rápido: se trata de hacer bien cada ejercicio, con calma. Vale más hacer pocos bien que todos apurado.</p>
 <p>Cada ejercicio que practicás es un pase. Empezá por el que quieras: con seis pases, es gol.</p>
 <p class="paper"><b>Marcá los casilleros a medida que avanzás. Cuando terminás un ejercicio, pintá su camiseta en la cancha.</b></p>
+<a class="go scr" href="#puestos">Aprendé dónde pararte en la cancha</a>
 <div id="msg" aria-live="polite"></div>
 <div class="row"><button id="again" class="sun" hidden>Arrancar otra jugada</button><button id="reset" hidden>Empezar de cero</button><button id="wipe" hidden>Borrar mis goles</button></div></div>
 <svg viewBox="0 0 400 440" role="group" aria-label="Cancha con los seis ejercicios">
@@ -129,6 +152,20 @@ article{break-inside:avoid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
 <section class="band warm"><div class="in"><h2>Antes de arrancar</h2><p>Trotá suave y movete cinco minutos para entrar en calor. Tené agua a mano. Si hace mucho calor, mejor temprano o cuando baja el sol. Si algo te duele, pará y avisale a un grande.</p></div></section>
 
 <main class="band" style="padding-block:0"><div class="in" id="list"></div></main>
+
+<section class="band scr" id="puestos"><div class="in">
+<div class="cap"><h2>¿Dónde me paro?</h2><p>Esta es la cancha de 11 con cuatro defensores, dos 5, dos volantes, un enganche y un 9. Tocá un jugador para ver qué hace. El número es el del puesto, no el de tu camiseta.</p></div>
+<div id="z-modes" role="group" aria-label="Qué querés ver"><button data-m="at" aria-pressed="true">La tenemos nosotros</button><button data-m="de" aria-pressed="false">La tienen ellos</button><button data-m="pa" aria-pressed="false">¿A quién se la paso?</button><button data-m="ju" aria-pressed="false">Jugá: elegí el pase</button></div>
+<div class="piz"><div id="z-cue" aria-live="polite"></div>
+<svg id="z-svg" viewBox="0 0 100 112" role="group" aria-label="Cancha de fútbol 11. Atacamos hacia arriba.">
+<defs><marker id="z-m" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#fff"/></marker><marker id="z-h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffc53a"/></marker></defs>
+<g fill="var(--stripe)"><path d="M0 0h100v14H0zM0 28h100v14H0zM0 56h100v14H0zM0 84h100v14H0z"/></g>
+<g class="ln"><path d="M3 3h94v106H3zM3 56h94M24 3v15h52V3M37 3v6h26V3M24 109V94h52v15M37 109v-6h26v6"/><circle cx="50" cy="56" r="10"/></g>
+<g id="z-lines"></g><g id="z-riv"></g><g id="z-team"></g>
+<g id="z-ball"><circle r="2.3" fill="#fff" stroke="#10241a" stroke-width=".6"/><circle r=".9" fill="#10241a"/></g></svg>
+<div id="z-out"></div></div>
+<ul class="todos"><li><h3>Cada uno tiene su casa</h3><p>Tu casa es tu lugar en la cancha. Podés salir a buscar la pelota, pero cuando la perdemos, volvés a tu casa.</p></li><li><h3>Nuestra, abiertos. De ellos, juntos.</h3><p>Abiertos tenemos más lugar para jugar. Juntos les dejamos menos lugar a ellos.</p></li><li><h3>Uno sube, uno queda</h3><p>Los dos 5 no suben a la vez, y los dos laterales tampoco. Siempre queda alguien cuidando.</p></li><li><h3>Mirá antes de que te llegue</h3><p>Fijate dónde están tus compañeros mientras la pelota viaja. Cuando te llega, ya sabés qué hacer.</p></li></ul>
+</div></section>
 
 <section class="band ask"><div class="in"><div class="txt"><h2>Preguntale a Marco</h2>
 <p>¿No te sale algo? ¿Querés saber para qué sirve un ejercicio o cómo mejorar algo tuyo? Preguntá todo lo que quieras.</p>
@@ -253,4 +290,83 @@ setInterval(()=>{let hit=0;EX.forEach((e,i)=>e.t.forEach((t,j)=>{const v=st.v[i]
 hello();draw();
 const seen=new IntersectionObserver(([e])=>$('prog').classList.toggle('show',!e.isIntersecting),{threshold:.15});seen.observe($('team').closest('svg'));
 }
-</script></body></html>
+</script><script>
+{
+const $=i=>document.getElementById(i),IDS=[1,2,3,4,5,6,7,8,9,10,11];
+// posiciones: x, y en la cancha de 100 x 112; atacamos hacia arriba
+const AT={1:[50,96],4:[90,53],6:[64,71],2:[37,71],3:[11,60],8:[62,46],5:[42,57],7:[87,28],11:[13,28],10:[49,37],9:[51,16]};
+const DE={1:[52,102],4:[85,71],6:[69,81],2:[50,83],3:[31,79],8:[68,65],5:[49,67],7:[77,54],11:[29,61],10:[53,50],9:[50,34]};
+const SA={1:[50,102],4:[91,74],6:[67,80],2:[33,80],3:[9,74],8:[60,65],5:[39,65],7:[88,46],11:[12,46],10:[59,46],9:[50,26]};
+const P={
+1:['Arquero','¡Ordená a todos!','Salís unos pasos del arco y te mostrás para recibir. Sos el primero que ataca. Si un compañero te la pasa con el pie, no podés agarrarla con la mano.','Te movés para el lado donde está la pelota, siempre entre la pelota y el arco. Sos el único que ve toda la cancha: hablales a los de atrás.'],
+4:['Lateral derecho','¡Ancho cuando es nuestra, cerrado cuando es de ellos!','Te abrís contra la línea para que te la puedan pasar. Si el 7 se mete para adentro, podés subir por afuera. Si sube el 3, vos te quedás.','Si la pelota viene por tu lado, salís a tapar al que la tiene. Si está del otro lado, cerrás hacia adentro, cerca del 6.'],
+6:['Central derecho','¡Siempre alguien atrás!','Subís hasta cerca de la mitad de la cancha para que el equipo quede junto. Te quedás atrás del 8 por si hay que volver a empezar.','Cuidás el medio, delante del arco. Si el 4 sale a la banda, te corrés un poco para su lado y le cuidás la espalda.'],
+2:['Central izquierdo','¡Siempre alguien atrás!','Subís junto con el 6, los dos a la misma altura. Cuando salimos desde el arquero, te abrís para tener lugar.','Cuidás el medio con el 6. Si uno sale a buscar la pelota, el otro se queda cubriendo. Nunca salen los dos juntos.'],
+3:['Lateral izquierdo','¡Ancho cuando es nuestra, cerrado cuando es de ellos!','Te abrís contra la línea izquierda. En este dibujo subió el 4, por eso el 3 se queda un poco más atrás.','Si la pelota viene por tu lado, salís a tapar. En este dibujo está del otro lado, por eso te cerrás cerca del 2.'],
+8:['El 5 de la derecha','¡Uno sube, uno queda!','Te mostrás cerca del que la tiene, para que siempre haya un pase corto. Si vos subís, el otro 5 se queda.','Te parás delante de los centrales y tapás el medio. Ayudás al 4 cuando le vienen por la banda.'],
+5:['El 5 de la izquierda','¡Uno sube, uno queda!','En este dibujo subió el 8, así que vos te quedás un poco atrás. Desde ahí podés cambiar la pelota de lado.','Te cerrás al medio, cerca del 8. Que no quede un agujero entre ustedes dos ni delante de los centrales.'],
+7:['Volante derecho','¡Abierto para atacar, bajá para ayudar!','Te quedás abierto, bien cerca de la línea. Así tenés lugar para encarar, o le abrís el camino al 10 por el medio.','Bajás a ayudar al 4. Entre los dos, el rival de tu banda no tiene por dónde pasar.'],
+11:['Volante izquierdo','¡Abierto para atacar, bajá para ayudar!','Te quedás abierto por la izquierda. Si el centro viene desde la derecha, entrás al área por el segundo palo, el más lejano a la pelota.','Bajás a la altura de los dos 5. Si la pelota está del otro lado, te cerrás hacia el medio.'],
+10:['Enganche','¡Buscá el lugar libre!','Te movés entre los volantes y los defensores de ellos, donde nadie te marque. Tratá de recibir de costado, para poder girar hacia el arco.','Tapás al 5 de ellos, el que arma el juego. No hace falta que bajes hasta nuestra área.'],
+9:['Delantero','¡Estirá la cancha!','Jugás cerca de los centrales de ellos y te movés para sacártelos de encima. Fijate de no quedar en offside antes del pase.','Sos el primero que defiende. Te ponés delante de los centrales de ellos para que no salgan jugando tranquilos.']};
+// opciones de pase: a quién, cuándo, por qué
+const O={
+1:[[4,'Está abierto y sin nadie cerca.','Contra la línea hay menos rivales que en el medio.'],[6,'Está solo, de frente a vos.','Es un pase corto y seguro para empezar la jugada.'],[8,'Está libre y puede girar.','Se saltea a los delanteros de ellos. Si tiene a uno encima, no: ahí perderla es muy peligroso.'],[9,'Te aprietan y no hay ningún pase corto.','La pelota queda lejos de nuestro arco y todos salimos a pelearla.']],
+4:[[7,'Está libre adelante tuyo, o pica al lugar vacío.','Es el pase que más nos acerca al arco de ellos. Y si se pierde, es lejos de nuestro arco.'],[8,'El 7 está tapado y el 8 no tiene a nadie encima.','Desde el medio puede jugar para los dos lados. Si está marcado, no se la des: perderla en el medio es peligroso.'],[6,'Te vienen a apretar y no hay nadie libre adelante.','No es ir para atrás, es volver a empezar. Seguimos teniendo la pelota y buscamos por otro lado.'],[1,'Te aprietan a vos y el 6 también está tapado.','El arquero está libre y ve toda la cancha. Dásela al costado del arco, nunca derecho al arco, por si se le escapa.']],
+6:[[4,'Está abierto y el rival está lejos de él.','Por la banda podemos avanzar sin pasar por el medio, donde hay más gente.'],[8,'Está libre y de costado, listo para girar.','Pasás a los delanteros de ellos con un solo pase.'],[2,'De tu lado está todo tapado.','Cambiás de lado: seguro que por la izquierda hay más lugar. Mirá que no haya un rival en el camino.'],[1,'Te aprietan y no hay otro pase.','El arquero te saca del apuro. Dásela fuerte y al costado del arco.']],
+2:[[3,'Está abierto y el rival está lejos de él.','Por la banda podemos avanzar sin pasar por el medio, donde hay más gente.'],[5,'Está libre y de costado, listo para girar.','Pasás a los delanteros de ellos con un solo pase.'],[6,'De tu lado está todo tapado.','Cambiás de lado para buscar más lugar. Mirá que no haya un rival en el camino.'],[1,'Te aprietan y no hay otro pase.','El arquero te saca del apuro. Dásela fuerte y al costado del arco.']],
+3:[[11,'Está libre adelante tuyo, o pica al lugar vacío.','Es el pase que más nos acerca al arco de ellos.'],[5,'El 11 está tapado y el 5 no tiene a nadie encima.','Desde el medio puede cambiar la pelota para la derecha.'],[2,'Te aprietan y no hay nadie libre adelante.','Volvemos a empezar sin perder la pelota.'],[1,'Te aprietan a vos y el 2 también está tapado.','El arquero está libre. Dásela al costado del arco, nunca derecho al arco.']],
+8:[[10,'Se mostró entre los rivales y nadie lo marca.','Queda de frente al arco, cerca del 9 y de los volantes.'],[7,'Está abierto y con lugar para encarar.','Los de ellos se cierran en el medio y la banda queda libre.'],[4,'Subió por la banda y el 7 se llevó la marca.','Llega de atrás y nadie lo espera.'],[5,'Tenés rivales encima y no podés girar.','La jugás corta y él busca el otro lado.'],[6,'Estás de espaldas y te aprietan.','De espaldas no ves lo que viene. El central está de frente y ve todo.']],
+5:[[10,'Se mostró entre los rivales y nadie lo marca.','Queda de frente al arco, cerca del 9 y de los volantes.'],[11,'Está abierto y con lugar para encarar.','Los de ellos se cierran en el medio y la banda queda libre.'],[4,'Todos los rivales se fueron para la izquierda.','Es el cambio de lado: del otro lado hay mucho lugar. Tiene que ir fuerte, para que no la corten.'],[8,'Te aprietan y él está libre al lado tuyo.','Un pase corto te saca al rival de encima.'],[2,'Estás de espaldas y te aprietan.','El central está de frente y ve todo. Volvemos a empezar.']],
+7:[[9,'Se despegó del central y espera el centro.','Está frente al arco: es un pase de gol.'],[10,'El 9 está marcado y el 10 llega solo.','Todos miran al 9. El que llega de atrás patea de frente al arco.'],[4,'Tenés dos rivales encima y él pasa por afuera.','Los dos te miran a vos y el 4 queda libre.'],[8,'No hay lugar para avanzar.','La sacás de la banda y empezamos de nuevo, sin perderla.']],
+11:[[9,'Se despegó del central y espera el centro.','Está frente al arco: es un pase de gol.'],[10,'El 9 está marcado y el 10 llega solo.','Todos miran al 9. El que llega de atrás patea de frente al arco.'],[3,'Tenés dos rivales encima y él pasa por afuera.','Los dos te miran a vos y el 3 queda libre.'],[5,'No hay lugar para avanzar.','La sacás de la banda y empezamos de nuevo, sin perderla.']],
+10:[[9,'Pica entre los centrales y no está en offside.','Queda solo contra el arquero.'],[7,'Los rivales se cerraron para taparte.','Si se cierran en el medio, la banda queda libre.'],[11,'La jugada viene por la derecha y él está solo.','Del lado contrario a la pelota siempre hay más lugar.'],[8,'Te rodearon y no podés girar.','Es mejor empezar de nuevo que perderla.']],
+9:[[10,'Estás de espaldas al arco y él viene de frente.','Vos no ves el arco, él sí. Se la dejás corta y puede patear.'],[7,'Te siguieron dos defensores y él entra solo.','Si te marcan dos, alguien quedó libre.'],[11,'La pelota viene de la derecha y él llega al segundo palo.','El arquero de ellos te mira a vos, no a él.'],[8,'No podés girar y nadie más se acerca.','La aguantás y la devolvés, y el equipo sube.']]};
+const NO={1:'Si no ves nada claro, no te apures: esperá a que alguien se mueva.',4:'¿Y si no hay nadie? Si tenés lugar, avanzá con la pelota. Si estás apretado cerca de nuestro arco, afuera. No es un error.',6:'¿Y si no hay nadie? Lejos y hacia el costado, nunca hacia el medio.',2:'¿Y si no hay nadie? Lejos y hacia el costado, nunca hacia el medio.',3:'¿Y si no hay nadie? Si tenés lugar, avanzá con la pelota. Si estás apretado cerca de nuestro arco, afuera. No es un error.',8:'¿Y si nadie te marca? Girá y avanzá hasta que te salga alguien. Ahí queda libre un compañero.',5:'¿Y si nadie te marca? Girá y avanzá hasta que te salga alguien. Ahí queda libre un compañero.',7:'¿Y si tenés a uno solo adelante? Animate a encararlo. Acá es donde más conviene probar.',11:'¿Y si tenés a uno solo adelante? Animate a encararlo. Acá es donde más conviene probar.',10:'¿Y si ves el arco? Pateá. No siempre hay que pasarla.',9:'¿Y si ves el arco? Pateá. No siempre hay que pasarla.'};
+// jugadas: quién la tiene, posiciones base, rivales, texto, correcta, respuestas
+const J=[
+{w:4,b:SA,r:[[87,38],[78,60],[50,36],[25,54]],q:'Sos el 4. Al 7 lo están marcando.',ok:8,a:{7:'Tiene a uno pegado: es fácil que se la saquen. Mirá quién está solo en el medio.',8:'Está solo y puede jugar para los dos lados. Con ese pase ya avanzamos.',6:'Es un pase seguro y no está mal. Pero hay uno solo más adelante: buscalo.'}},
+{w:4,b:SA,r:[[89,63],[87,37],[61,55],[38,54]],q:'Sos el 4. Te vienen a apretar, y el 7 y el 8 están marcados.',ok:6,a:{7:'Está marcado y además tenés un rival en el camino del pase.',8:'Tiene un rival encima. Si la perdemos en el medio, quedan cerca de nuestro arco.',6:'Está solo. No es ir para atrás, es volver a empezar sin perder la pelota.'}},
+{w:4,b:SA,r:[[89,63],[75,75],[61,55],[87,37]],q:'Sos el 4. Te aprietan a vos y también al 6.',ok:1,a:{6:'Tiene a un rival encima, muy cerca de nuestro arco. Es el pase más peligroso.',1:'Está libre y ve toda la cancha. Dásela al costado del arco, por si se le escapa.',8:'Está marcado y en el medio. Buscá al que nadie está mirando.'}},
+{w:5,b:AT,r:[[33,49],[20,53],[45,47],[17,37],[50,25],[70,37]],q:'Sos el 5. Todos los rivales se fueron para la izquierda.',ok:4,a:{3:'De ese lado están casi todos los rivales. Mirá para el otro.',10:'Tiene un rival justo en el camino del pase.',4:'¡Cambio de lado! Tiene toda la banda para avanzar. Eso sí: el pase tiene que ir fuerte.'}},
+{w:7,b:{...AT,10:[56,31],7:[87,20],4:[91,46]},r:[[46,11],[57,12],[80,14],[40,24]],q:'Sos el 7. Al 9 lo marcan dos y el 10 llega de atrás.',ok:10,a:{9:'Tiene un rival de cada lado. Si lo marcan dos, hay otro que quedó libre.',10:'Llega solo y de frente al arco. Todos estaban mirando al 9.',4:'Sirve si no hay nada mejor. Pero hay un compañero solo frente al arco.'}},
+{w:10,b:{...AT,9:[50,18]},r:[[34,21],[66,21],[80,32],[21,32],[56,46]],q:'Sos el 10. Los centrales se abrieron y el 9 está solo en el medio.',ok:9,a:{9:'¡Por el medio de los dos! Queda solo contra el arquero.',7:'Tiene a uno cerca. Fijate qué camino quedó libre hacia el arco.',5:'Es seguro, pero tenés un pase de gol. ¡Animate!'}}];
+let m='at',me=4,hot=0,q=0,pick=0,won=new Set;
+const svg=$('z-svg'),out=$('z-out');
+$('z-team').innerHTML=IDS.map(n=>`<g class="j" id="z-j${n}" data-p="${n}" role="button" tabindex="0" aria-label="${n}, ${P[n][0]}"><circle class="hit" r="6.4"/><circle class="c" r="4.7"/><text y="1.8">${n}</text></g>`).join('');
+const put=(e,[x,y])=>e.style.transform=`translate(${x}px,${y}px)`;
+const nm=n=>`${n} · ${P[n][0]}`;
+const line=(a,b,h)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),u=dx/d,v=dy/d;return`<path class="pas${h?' hot':''}" marker-end="url(#z-${h?'h':'m'})" d="M${a[0]+u*5.5} ${a[1]+v*5.5}L${b[0]-u*6.6} ${b[1]-v*6.6}"/>`};
+const lay=()=>m=='at'?AT:m=='de'?DE:m=='ju'?J[q].b:[1,2,3,4,6].includes(me)?SA:AT;
+function draw(){
+ const L=lay(),j=J[q],who=m=='ju'?j.w:me,done=m=='ju'&&pick==j.ok,cand=m=='ju'?Object.keys(j.a).map(Number):[];
+ document.querySelectorAll('#z-modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));
+ IDS.forEach(n=>{const g=$('z-j'+n),off=m=='ju'&&n!=who&&!cand.includes(n);put(g,L[n]);g.setAttribute('class','j'+(n==who?' me':'')+(cand.includes(n)&&!done?' can':'')+(done&&n==j.ok||m=='pa'&&n==hot?' yes':'')+(off||m=='pa'&&n!=who&&!O[me].some(o=>o[0]==n)?' dim':''));g.setAttribute('tabindex',off?-1:0)});
+ const riv=m=='de'?[[88,58]]:m=='ju'?j.r:[];
+ $('z-riv').innerHTML=riv.map(([x,y])=>`<circle class="riv" cx="${x}" cy="${y}" r="4.2"/>`).join('');
+ const own=done?j.ok:m=='at'?8:who,at=m=='de'?[88,58]:L[own];put($('z-ball'),[at[0]+4.2,at[1]+4]);
+ $('z-lines').innerHTML=m=='pa'?O[me].map(o=>line(L[me],L[o[0]],0)).join('')+(hot?line(L[me],L[hot],1):''):m=='ju'&&pick?line(L[who],L[pick],pick==j.ok):'';
+ if(m=='ju'){
+  $('z-cue').innerHTML=`<h3>${j.q}</h3><p>${done?'¡Buen pase!':pick?'Casi. Probá con otro.':'¿A quién se la das? Elegí uno de los tres con borde de puntitos.'}</p>`;
+  out.innerHTML=`<div class="b"><h4>${pick?(done?'¡Esa era!':`El ${pick} no es la mejor`):`Jugada ${q+1} de ${J.length}`}</h4><p>${pick?j.a[pick]:'Los rojos son los rivales. Mirá quién está solo y qué camino tiene libre la pelota.'}</p></div>`+(pick&&!done?'<p>Probá con otro. Acá nadie te cuenta los errores.</p>':'')+(done?(won.size==J.length?`<p><b>Encontraste los seis pases.</b> En la cancha es igual: primero mirás, después pasás.</p><div class="row"><button class="sun" data-n="0">Jugar de nuevo</button></div>`:`<div class="row"><button class="sun" data-n="1">Otra jugada</button></div>`):'');
+  return}
+ $('z-cue').innerHTML=`<h3>${nm(me)}</h3><p>${m=='pa'?(me==1?'La tiene el arquero. Estas son sus opciones.':`La tiene el ${me}. Estas son sus opciones.`):P[me][1]}</p>`;
+ out.innerHTML=m=='pa'?O[me].map(o=>`<button class="op" data-o="${o[0]}" aria-pressed="${o[0]==hot}"><strong>Al ${nm(o[0])}</strong><span><b>Cuándo:</b> ${o[1]}</span><span><b>Por qué:</b> ${o[2]}</span></button>`).join('')+`<p>${NO[me]}</p>`
+ :`<div class="b"><h4>${m=='at'?'Cuando la tenemos nosotros':'Cuando la tienen ellos'}</h4><p>${P[me][m=='at'?2:3]}</p></div><p>${m=='at'?'En el dibujo la pelota la tiene el 8 y atacamos hacia arriba.':'En el dibujo la pelota la tiene el rojo, por nuestra derecha. Mirá cómo todos se corren para ese lado.'}</p><div class="row"><button data-m="${m=='at'?'de':'at'}">${m=='at'?'¿Y si la tienen ellos?':'¿Y si la tenemos nosotros?'}</button><button data-m="pa">¿A quién se la paso?</button></div>`;
+}
+function act(e){
+ const j=e.target.closest('.j'),b=e.target.closest('button');if(!j&&!b)return;
+ if(j){const n=+j.dataset.p;if(m=='ju'){if(pick==J[q].ok||!(n in J[q].a))return;pick=n;if(n==J[q].ok)won.add(q)}else{me=n;hot=0}}
+ else if(b.dataset.m){m=b.dataset.m;hot=0;pick=0}
+ else if(b.dataset.o){const n=+b.dataset.o;hot=hot==n?0:n}
+ else if(b.dataset.n){pick=0;if(b.dataset.n=='0'){won.clear();q=0}else do q=(q+1)%J.length;while(won.has(q))}
+ const o=b&&b.dataset.o;draw();
+ if(o)out.querySelector(`[data-o="${o}"]`).focus({preventScroll:true});
+ else if(b&&!b.isConnected)document.querySelector('#z-modes [aria-pressed=true]').focus({preventScroll:true});
+}
+$('puestos').addEventListener('click',e=>{if(e.target.closest('button'))e.stopPropagation();act(e)});
+$('z-team').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();act(e)}});
+draw();
+}
+</script>
+</body></html>
